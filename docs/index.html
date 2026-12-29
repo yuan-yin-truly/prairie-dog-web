@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- The page around the game in a browser. tools/export_web.sh puts the game into it, and shaders.js and about.html next to it. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>Prairie Dog</title>
+	<meta name="description" content="A calm, one-touch game about one prairie dog's life, told through the burrow it digs.">
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	<style>
+		html, body {
+			margin: 0;
+			height: 100%;
+			overflow: hidden;
+			background: #fbf7ee; /* The game's own paper. */
+			touch-action: none;
+			-webkit-touch-callout: none;
+			-webkit-user-select: none;
+			user-select: none;
+		}
+		#canvas { position: absolute; inset: 0; margin: auto; outline: none; }
+		#before {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			color: #36303d;
+			background: #fbf7ee;
+			font: 16px/1.5 "Avenir Next", Avenir, "Nunito Sans", system-ui, sans-serif;
+			text-align: center;
+		}
+		#way { width: 38%; max-width: 220px; height: 3px; border-radius: 3px; background: #ebe2d2; }
+		#way div { width: 0; height: 100%; border-radius: 3px; background: #997552; animation: breathe 1.6s ease-in-out infinite alternate; }
+		@keyframes breathe { to { opacity: 0.4; } } /* When all is loaded, the game takes a few seconds to set itself up, and the page can do nothing else. This still goes on. */
+		#trouble { margin: 0 2rem; }
+		#before a { position: absolute; bottom: 7%; padding: 0.6em; color: inherit; opacity: 0.6; font-size: 14px; }
+	</style>
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+	<div id="before">
+		<div id="way" role="progressbar" aria-label="Loading"><div></div></div>
+		<p id="trouble"></p>
+		<a href="about.html">About this game</a>
+	</div>
+	<script src="shaders.js"></script>
+	<script src="index.js"></script>
+	<script>
+		// The game gets as much of the page as it has a picture for (see NARROWEST and WIDEST in scripts/phone.gd). Around it, the page's own paper shows.
+		const NARROWEST = 0.40, WIDEST = 1.78;
+		const canvas = document.getElementById("canvas");
+		let page = "";
+		(function make_room() { // Before every picture. A page isn't told when it is moved to a screen with more dots, or fewer.
+			requestAnimationFrame(make_room);
+			const dots = devicePixelRatio || 1, now = [innerWidth, innerHeight, dots].join();
+			if (now === page) return;
+			page = now;
+			const wide = Math.min(innerWidth, innerHeight * WIDEST), high = Math.min(innerHeight, innerWidth / NARROWEST);
+			for (const [side, size] of [["width", wide], ["height", high]]) {
+				canvas[side] = Math.max(1, Math.round(size * dots));
+				canvas.style[side] = canvas[side] / dots + "px";
+			}
+		})();
+
+		const before = document.getElementById("before"), way = document.getElementById("way");
+		// The game keeps its story by itself (saved_game.gd), so Godot doesn't have to get out all the files that other games on the same site have left there.
+		const engine = new Engine({ ...{"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8886952,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, persistentPaths: [] });
+
+		function trouble(what, why) {
+			way.remove();
+			document.getElementById("trouble").textContent = what;
+			console.error(why);
+		}
+
+		const missing = Engine.getMissingFeatures({ threads: false });
+		if (missing.length) {
+			trouble("This browser can't show the game. A newer one can, or one on another device.", missing.join("\n"));
+		} else {
+			engine.startGame({
+				onProgress: (now, all) => { if (all > 0) way.firstChild.style.width = 100 * now / all + "%"; },
+			}).then(() => before.remove(), why => trouble("Something went wrong, and the game didn't start. Loading the page again may help.", why));
+		}
+	</script>
+</body>
+</html>
+

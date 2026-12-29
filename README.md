@@ -10,8 +10,10 @@ A calm, one-touch game about one prairie dog's life, told through the burrow it 
   <img src="pictures/snow.jpg" width="32%" alt="A prairie dog stands on its mound in fresh snow, between two lines of paw prints. The words say: Snow in the night. Someone was here. It looks like a coyote.">
 </p>
 
-I made it in my spare time, with Claude Code. It is free: there is nothing to buy, there are no ads, and it takes no donations.
+I made it in my spare time, with Claude Code. It was inspired by [Prairie Dogs Have a Word for “Hawk”](https://www.youtube.com/shorts/dmh31GY3a5U), a YouTube Short by [Keyhole](https://www.youtube.com/@keyhole3d).
 
-Every painting, animal and sound in it is made by code. It runs on [Godot](https://godotengine.org), and its letters are [Nunito Sans](https://github.com/Fonthausen/NunitoSans). Their licences are on the page [About this game](https://yuan-yin-truly.github.io/prairie-dog-web/about.html).
+It is free: there is nothing to buy, there are no ads, and it takes no donations.
+
+Every painting, animal and sound in it is made by code. It runs on [Godot](https://godotengine.org), and its letters are [Nunito Sans](https://github.com/Fonthausen/NunitoSans). Their licences, and thanks to everybody else whose work is in it, are on the page [About this game](https://yuan-yin-truly.github.io/prairie-dog-web/about.html).
 
 This repository holds the finished game. The project it is made from isn't public.

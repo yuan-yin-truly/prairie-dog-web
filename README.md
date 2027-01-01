@@ -2,7 +2,7 @@
 
 A calm, one-touch game about one prairie dog's life, told through the burrow it digs.
 
-**[Play it in your browser](https://yuan-yin-truly.github.io/prairie-dog-web/)**
+**Play it in your browser: [on GitHub Pages](https://yuan-yin-truly.github.io/prairie-dog-web/) or [on itch.io](https://yuan-yin.itch.io/prairie-dog)**
 
 <p align="center">
   <img src="pictures/first_page.jpg" width="32%" alt="The first page: a pup on its mound, and behind it, in front of the sun, the tall shadow of a grown prairie dog">
@@ -16,4 +16,4 @@ It is free: there is nothing to buy, there are no ads, and it takes no donations
 
 Every painting, animal and sound in it is made by code. It runs on [Godot](https://godotengine.org), and its letters are [Nunito Sans](https://github.com/Fonthausen/NunitoSans). Their licences, and thanks to everybody else whose work is in it, are on the page [About this game](https://yuan-yin-truly.github.io/prairie-dog-web/about.html).
 
-This repository holds the finished game. The project it is made from isn't public.
+This repository holds the finished game.
